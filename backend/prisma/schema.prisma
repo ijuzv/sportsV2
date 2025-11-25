@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model CommentaryLog {
+  id        Int      @id @default(autoincrement())
+  text      String
+  sentiment String
+  createdAt DateTime @default(now())
+}
+
+model BallEvent {
+  id        Int      @id @default(autoincrement())
+  matchId   String
+  innings   Int
+  over      Int
+  ball      Int
+  eventType String
+  eventJson Json
+  createdAt DateTime @default(now())
+}
+
+model Player {
+  id        String   @id
+  name      String
+  role      String
+  team      String
+}
+
+model SocialSentiment {
+  id        Int      @id @default(autoincrement())
+  platform  String   // e.g., "Twitter", "Reddit"
+  sentiment String   // "Positive", "Negative", "Neutral"
+  trend     String   // e.g., "#AUSvENG", "Warner"
+  count     Int
+  timestamp DateTime @default(now())
+}
+
+model UserPreference {
+  id              Int      @id @default(autoincrement())
+  userId          String   @unique // Mock user ID
+  favoriteTeam    String?
+  commentaryStyle String?  // e.g., "Comic", "Technical", "Excited"
+}
+
+model Prediction {
+  id          Int      @id @default(autoincrement())
+  matchId     String
+  winningTeam String
+  probability Float
+  factors     String[]
+  createdAt   DateTime @default(now())
+}
+
+model MatchSummary {
+  id          Int      @id @default(autoincrement())
+  matchId     String   @unique
+  team1       String
+  team2       String
+  team1Score  String
+  team2Score  String
+  status      String
+  result      String?
+  updatedAt   DateTime @updatedAt
+  createdAt   DateTime @default(now())
+}
+
+model PlayerPerformance {
+  id         Int      @id @default(autoincrement())
+  matchId    String
+  playerId   String
+  playerName String
+  team       String
+  runs       Int
+  balls      Int
+  strikeRate Float
+  createdAt  DateTime @default(now())
+}
