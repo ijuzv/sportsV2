@@ -1,4 +1,3 @@
-
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { AiModule } from './ai/ai.module';
@@ -9,6 +8,8 @@ import { SocialSentimentModule } from './social-sentiment/social-sentiment.modul
 import { PredictionsModule } from './predictions/predictions.module';
 import { UserPreferencesModule } from './user-preferences/user-preferences.module';
 import { MatchModule } from './match/match.module';
+import { AuthModule } from './auth/auth.module';
+import { MultimediaModule } from './multimedia/multimedia.module';
 
 @Module({
   imports: [
@@ -24,6 +25,8 @@ import { MatchModule } from './match/match.module';
     PredictionsModule,
     UserPreferencesModule,
     MatchModule,
+    AuthModule,
+    MultimediaModule,
   ],
   controllers: [],
   providers: [],

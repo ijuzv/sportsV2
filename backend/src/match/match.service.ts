@@ -16,5 +16,29 @@ export class MatchService {
     async getTopPerformers(matchId?: string) {
         return this.matchRepository.getTopPerformers(matchId);
     }
+
+    async getLiveMatches() {
+        return this.matchRepository.getLiveMatches();
+    }
+
+    async getUpcomingMatches() {
+        return this.matchRepository.getUpcomingMatches();
+    }
+
+    async getMatchHistory(limit: number = 10) {
+        return this.matchRepository.getMatchHistory(limit);
+    }
+
+    async getMatchDetails(matchId: string) {
+        const details = await this.matchRepository.getMatchDetails(matchId);
+        if (!details) {
+            throw new NotFoundException('Match not found');
+        }
+        return details;
+    }
+
+    async getMatchTimeline(matchId: string) {
+        return this.matchRepository.getMatchTimeline(matchId);
+    }
 }
 

@@ -13,6 +13,7 @@ export default function Dashboard() {
   const [commentary, setCommentary] = useState<any[]>([]);
   const [sentiment, setSentiment] = useState<any[]>([]);
   const [prediction, setPrediction] = useState<any>(null);
+  const [generatingCommentary, setGeneratingCommentary] = useState(false);
   const MATCH_ID = 'eng-aus-t20-2025-11-24';
 
   useEffect(() => {
@@ -68,13 +69,50 @@ export default function Dashboard() {
     return () => clearInterval(interval);
   }, []);
 
+  const handleGenerateCommentary = async () => {
+    setGeneratingCommentary(true);
+    try {
+      const response = await api.post('/ai/commentary', {
+        text: 'Generate exciting cricket commentary',
+        style: 'excited',
+      });
+      
+      // Add the new commentary to the feed
+      const newComment = {
+        id: Date.now(),
+        text: response.data.commentary,
+        sentiment: response.data.sentiment,
+        timestamp: new Date().toISOString(),
+      };
+      setCommentary([newComment, ...commentary]);
+    } catch (error) {
+      console.error('Failed to generate commentary', error);
+    } finally {
+      setGeneratingCommentary(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200 p-8 font-sans">
       <header className="mb-8 flex justify-between items-center">
         <div />
         <div className="flex gap-4">
-            <button className="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg font-bold text-sm transition-colors">
-                Generate Commentary
+            <button 
+              onClick={handleGenerateCommentary}
+              disabled={generatingCommentary}
+              className="bg-blue-600 hover:bg-blue-500 disabled:bg-blue-700 disabled:cursor-not-allowed text-white px-4 py-2 rounded-lg font-bold text-sm transition-colors flex items-center gap-2"
+            >
+              {generatingCommentary ? (
+                <>
+                  <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                  </svg>
+                  Generating...
+                </>
+              ) : (
+                'Generate Commentary'
+              )}
             </button>
         </div>
       </header>

@@ -18,5 +18,45 @@ export class MatchRepository {
             take: 8,
         });
     }
+
+    async getLiveMatches() {
+        return this.prisma.matchSummary.findMany({
+            where: { status: 'Live' },
+            orderBy: { updatedAt: 'desc' },
+        });
+    }
+
+    async getUpcomingMatches() {
+        return this.prisma.matchSummary.findMany({
+            where: { status: 'Upcoming' },
+            orderBy: { createdAt: 'desc' },
+            take: 10,
+        });
+    }
+
+    async getMatchHistory(limit: number = 10) {
+        return this.prisma.matchSummary.findMany({
+            where: { status: 'Completed' },
+            orderBy: { updatedAt: 'desc' },
+            take: limit,
+        });
+    }
+
+    async getMatchDetails(matchId: string) {
+        return this.prisma.matchSummary.findUnique({
+            where: { matchId },
+        });
+    }
+
+    async getMatchTimeline(matchId: string) {
+        return this.prisma.ballEvent.findMany({
+            where: { matchId },
+            orderBy: [
+                { innings: 'asc' },
+                { over: 'asc' },
+                { ball: 'asc' },
+            ],
+        });
+    }
 }
 

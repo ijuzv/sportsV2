@@ -5,8 +5,11 @@ import { usePathname } from "next/navigation";
 
 const navItems = [
   { label: "Dashboard", href: "/dashboard" },
+  { label: "Matches", href: "/matches" },
+  { label: "Predictions", href: "/predictions" },
   { label: "Analysis", href: "/analysis" },
   { label: "Social", href: "/social" },
+  { label: "Multimedia", href: "/multimedia" },
   { label: "Settings", href: "/settings" },
 ];
 
@@ -14,10 +17,10 @@ export default function Header() {
   const pathname = usePathname();
 
   return (
-    <header className="bg-slate-900 border-b border-slate-800 text-slate-200">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <header className="bg-slate-900 border-b border-slate-800 text-slate-200 sticky top-0 z-50">
+      <div className="w-full mx-auto px-6 py-4 flex items-center justify-between">
         {/* Brand */}
-        <Link href="/dashboard" className="text-2xl font-black text-white tracking-tight">
+        <Link href="/dashboard" className="text-2xl font-black text-white tracking-tight hover:text-blue-400 transition-colors">
           CRIC<span className="text-blue-500">INSIGHT</span>
         </Link>
 
